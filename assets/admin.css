@@ -56,3 +56,11 @@
 .cvfs-tr-st { font-size: 12px; color: #646970; }
 .cvfs-st-adjusted .cvfs-tr-st, .cvfs-st-own .cvfs-tr-st { color: #b26200; font-weight: 600; }
 .cvfs-then-tr { margin-left: 6px !important; }
+
+/* Populära resor från bokningar */
+.cvfs-poplist { max-width: 980px; margin-top: 6px; }
+.cvfs-poplist td, .cvfs-poplist th { padding: 6px 10px; }
+.cvfs-popkey { margin: 8px 0; max-width: 980px; }
+.cvfs-popkey summary { cursor: pointer; color: #2271b1; }
+.cvfs-key { user-select: all; font-size: 13px; }
+

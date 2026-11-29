@@ -45,6 +45,10 @@ function cvfs_view_data( $lang ) {
 	foreach ( array( 'title', 'label', 'link_text' ) as $k ) {
 		$s['news'][ $k ] = cvfs_year_text( $s['news'][ $k ] );
 	}
+	// Populära resor från bokningarna (standardspråket, eller ett språk som inte följer).
+	if ( 'bookings' === ( $s['popular']['mode'] ?? '' ) ) {
+		$s['popular']['trips'] = cvfs_popular_rows( $s );
+	}
 	// Guidade resor: fullt, som referens (bara rutan, sist, länk till svenska översikten) eller dolt.
 	$gmode = cvfs_guided_mode( $s );
 	if ( 'reference' === $gmode ) {

@@ -171,6 +171,72 @@ function cvfs_f_images( $name, $urls, $label, $desc = '', $struct = false ) {
 	<?php
 }
 
+/** Populära resor: urval (manuellt / från bokningar), nyckel och senaste listan. */
+function cvfs_f_popular_auto( $s, $lang ) {
+	$mode = $s['popular']['mode'] ?? 'manual';
+	$data = cvfs_popular_data();
+	$excl = array_map( 'intval', (array) ( $s['popular']['exclude'] ?? array() ) );
+	?>
+	<tr class="cvfs-struct">
+		<th scope="row">Urval</th>
+		<td>
+			<label><input type="radio" name="cvfs[popular][mode]" value="manual" <?php checked( $mode, 'manual' ); ?> /> Manuellt: resorna i listan nedan</label><br />
+			<label><input type="radio" name="cvfs[popular][mode]" value="bookings" <?php checked( $mode, 'bookings' ); ?> /> Automatiskt från bokningar: de mest bokade resorna på egen hand de senaste veckorna (uppdateras varje måndag)</label>
+			<p>
+				<label>Antal resor <input type="number" class="small-text" min="1" max="30" name="cvfs[popular][count]" value="<?php echo (int) ( $s['popular']['count'] ?? 10 ); ?>" /></label>
+				<span class="description">Blir det färre fylls listan på med dina egna resor nedan.</span>
+			</p>
+			<?php if ( cvfs_is_master( $lang ) ) : ?>
+				<details class="cvfs-popkey">
+					<summary>Koppling till Bokningsregistret</summary>
+					<p>Lägg nyckeln som skriptegenskapen <code>CVFS_POPULAR_KEY</code> i Bokningsregistrets Apps Script (Projektinställningar → Skriptegenskaper) och kör <code>installeraPopulara</code> en gång.</p>
+					<p><code class="cvfs-key"><?php echo esc_html( cvfs_popular_key() ); ?></code></p>
+					<p class="description">Adress: <code><?php echo esc_html( rest_url( 'cvfs/v1/populara' ) ); ?></code>. Skickas bara resornas adresser och antal bokningar – inga personuppgifter.</p>
+				</details>
+			<?php endif; ?>
+			<?php if ( $data['items'] ) : ?>
+				<p><strong>Senaste listan:</strong> <?php echo esc_html( wp_date( 'j F Y H:i', (int) $data['time'] ) ); ?>, bokningar de senaste <?php echo (int) $data['weeks']; ?> veckorna. Kryssa i "Visa aldrig" för resor som inte ska visas.</p>
+				<table class="widefat striped cvfs-poplist">
+					<thead><tr><th>#</th><th>Resa</th><th>Bokningar</th><th>Visa aldrig</th></tr></thead>
+					<tbody>
+					<?php
+					foreach ( $data['items'] as $i => $it ) :
+						$id    = (int) $it['page'];
+						$p     = $id ? get_post( $id ) : null;
+						$note  = ! $id ? 'sidan hittades inte' : ( ! $p || 'publish' !== $p->post_status ? 'ej publicerad' : ( ! cvfs_is_selfguided( $id ) ? 'inte självguidad – visas inte' : '' ) );
+						$title = $p ? html_entity_decode( get_the_title( $p ), ENT_QUOTES, 'UTF-8' ) : ( $it['name'] ? $it['name'] : $it['url'] );
+						?>
+						<tr>
+							<td><?php echo (int) $i + 1; ?></td>
+							<td>
+								<a href="<?php echo esc_url( $it['url'] ); ?>" target="_blank" rel="noopener"><?php echo esc_html( $title ); ?></a>
+								<?php if ( $note ) : ?>
+									<span class="cvfs-muted">(<?php echo esc_html( $note ); ?>)</span>
+								<?php endif; ?>
+							</td>
+							<td><?php echo (int) $it['count']; ?> <span class="cvfs-muted">(<?php echo (int) $it['year']; ?> på ett år)</span></td>
+							<td><?php if ( $id ) : ?><input type="checkbox" name="cvfs[popular][exclude][]" value="<?php echo (int) $id; ?>" <?php checked( in_array( $id, $excl, true ) ); ?> /><?php endif; ?></td>
+						</tr>
+					<?php endforeach; ?>
+					</tbody>
+				</table>
+			<?php else : ?>
+				<p class="description">Ingen lista från bokningarna har kommit än.</p>
+			<?php endif; ?>
+			<?php foreach ( $excl as $x ) : ?>
+				<?php
+				// Behåll "Visa aldrig" för resor som inte finns i den senaste listan.
+				if ( in_array( $x, array_map( 'intval', wp_list_pluck( $data['items'], 'page' ) ), true ) ) {
+					continue;
+				}
+				?>
+				<input type="hidden" name="cvfs[popular][exclude][]" value="<?php echo (int) $x; ?>" />
+			<?php endforeach; ?>
+		</td>
+	</tr>
+	<?php
+}
+
 /** Rubrik + länktext + URL för en sektion. */
 function cvfs_f_head( $key, $sec ) {
 	cvfs_f_text( "cvfs[$key][title]", $sec['title'], 'Rubrik', array( 'wide' => true ) );
@@ -490,7 +556,8 @@ function cvfs_admin_page() {
 			<table class="form-table" role="presentation">
 				<?php
 				cvfs_f_head( 'popular', $s['popular'] );
-				cvfs_f_trips( 'popular', $s['popular']['trips'], $lang, $l );
+				cvfs_f_popular_auto( $s, $lang );
+				cvfs_f_trips( 'popular', $s['popular']['trips'], $lang, $l, 'bookings' === ( $s['popular']['mode'] ?? '' ) ? 'Egna resor (fyller på, egna texter)' : 'Resor' );
 				?>
 			</table>
 			<?php cvfs_sec_close(); ?>

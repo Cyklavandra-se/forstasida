@@ -58,6 +58,7 @@ Shortcode-attribut: `lang="sv"` visar ett visst språks inställningar (för tes
 | `includes/settings.php` | Standardvärden per språk, läsning, tvättning och sparning |
 | `includes/trips.php` | Resekort, automatisk metarad, automatiska nyheter, sökning |
 | `includes/events.php` | Guidade resor från The Events Calendar (avgångar → resesidor, sorterat på nästa avresa) |
+| `includes/popular.php` | Populära resor från Bokningsregistret (REST `POST /wp-json/cvfs/v1/populara`, nyckel) |
 | `includes/follow.php` | "Följ svenska": resor, bilder och länkar från standardspråket |
 | `includes/translate.php` | Översättning av ändrade texter med Claude, förslagssidan |
 | `includes/render.php` | Shortcoden, blogginlägg, rendering |
@@ -80,6 +81,7 @@ Shortcode-attribut: `lang="sv"` visar ett visst språks inställningar (för tes
 
 ## Versioner
 
+- **0.11.0** – Populära resor kan fyllas automatiskt från bokningarna: "Automatiskt från bokningar" visar de mest bokade resorna på egen hand de senaste veckorna (standard 10, uppdateras varje måndag från Bokningsregistret, skriptet `Populara.gs` i projektet Bokningar), påfyllt med den egna listan. Guidade och opublicerade resor sorteras bort, och resor kan markeras "Visa aldrig". Bara resornas adresser och antal skickas – inga personuppgifter.
 - **0.10.0** – Guidade resor har tre lägen per språk: Fullt (svenska och norska), Som referens (standard för övriga språk: bara rutan, sist i raden, med svensk flagga och "Guided in Swedish" o.s.v., länk till den svenska översikten) och Dold. Ersätter kryssrutan "Visa guidade resor".
 - **0.9.3** – De tre rutorna (Guidade resor, Cykla, Vandra) kan också ligga i en rad i sidled, med av/på för dator och mobil under "2. Tre rutor". Standard: av på dator (alla får plats) och på på mobil (svep).
 - **0.9.2** – Hovereffekt på rese- och bloggkorten: kortet lyfts 4 px med tydligare skugga och bilden zoomar in lite (5 %). "Se alla"-korten får bara skuggan. Ingen effekt på mobil eller pekskärm.

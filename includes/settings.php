@@ -130,6 +130,11 @@ function cvfs_defaults( $lang = 'sv' ) {
 			'title'     => 'Populära resor på egen hand',
 			'link_text' => 'Alla resor på egen hand →',
 			'url'        => cvfs_u( '/sjalvguidade/' ),
+			// manual = listan nedan; bookings = de mest bokade de senaste veckorna (från
+			// Bokningsregistret, se includes/popular.php), påfyllt med listan nedan.
+			'mode'       => 'manual',
+			'count'      => 10,
+			'exclude'    => array(),
 			'scroll_desktop' => 1,
 			'scroll_mobile'  => 1,
 			'auto_price' => 1,
@@ -648,6 +653,10 @@ function cvfs_sanitize( $in, $lang ) {
 		);
 	}
 	$out['guided']['mode'] = ( isset( $in['guided']['mode'] ) && 'manual' === $in['guided']['mode'] ) ? 'manual' : 'events';
+	$pp                       = $in['popular'] ?? array();
+	$out['popular']['mode']    = ( isset( $pp['mode'] ) && 'bookings' === $pp['mode'] ) ? 'bookings' : 'manual';
+	$out['popular']['count']   = max( 1, min( 30, absint( $pp['count'] ?? 10 ) ) );
+	$out['popular']['exclude'] = array_values( array_unique( array_filter( array_map( 'absint', (array) ( $pp['exclude'] ?? array() ) ) ) ) );
 	$n                    = $in['news'] ?? array();
 	$out['news']['mode']  = ( isset( $n['mode'] ) && in_array( $n['mode'], array( 'auto', 'random' ), true ) ) ? $n['mode'] : 'manual';
 	$out['news']['tag']   = sanitize_title( wp_unslash( (string) ( $n['tag'] ?? '' ) ) );

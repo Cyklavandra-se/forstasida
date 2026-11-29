@@ -57,6 +57,9 @@ function cvfs_effective( $lang ) {
 		if ( 'guided' === $sec ) {
 			$s['guided']['mode'] = $m['guided']['mode'];
 		}
+		if ( 'popular' === $sec ) {
+			$s['popular']['mode'] = 'manual'; // Resorna nedan är redan standardspråkets urval.
+		}
 		if ( 'news' === $sec ) {
 			$s['news']['tag']   = $m['news']['tag'];
 			$s['news']['tag_auto'] = $m['news']['tag_auto'];
@@ -96,6 +99,9 @@ function cvfs_master_trips( $sec, $m = null ) {
 	$m = $m ? $m : cvfs_get( cvfs_default_lang() );
 	if ( 'guided' === $sec && 'events' === $m['guided']['mode'] ) {
 		return cvfs_event_trip_rows();
+	}
+	if ( 'popular' === $sec && 'bookings' === ( $m['popular']['mode'] ?? '' ) ) {
+		return cvfs_popular_rows( $m );
 	}
 	if ( 'news' === $sec && in_array( $m['news']['mode'], array( 'auto', 'random' ), true ) ) {
 		return cvfs_in_lang(
