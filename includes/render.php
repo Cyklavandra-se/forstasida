@@ -64,7 +64,7 @@ function cvfs_view_data( $lang ) {
 		's'       => $s,
 		'guided'  => 'hidden' !== $gmode,
 		'guided_mode' => $gmode,
-		'search'  => cvfs_search_box( $s ),
+		'search'  => cvfs_search_box( $s, $lang ),
 		'cards'   => array(
 			'guided'  => 'full' === $gmode ? ( 'events' === $s['guided']['mode'] ? cvfs_event_cards( $s, $lang ) : cvfs_cards( $s['guided']['trips'], $s, $lang, '', ! empty( $s['guided']['auto_price'] ) ) ) : array(),
 			'popular' => cvfs_cards( $s['popular']['trips'], $s, $lang, '', ! empty( $s['popular']['auto_price'] ) ),
@@ -95,18 +95,26 @@ function cvfs_map_html( $s ) {
 	return preg_replace( '/(class="[^"]*)\bcvai-dolj\b/', '$1cvfs-map-in', $html );
 }
 
-/** AI-sökningen (pluginen cyklavandra-ai-sok). Tom om den inte är aktiv. */
-function cvfs_search_box( $s ) {
+/**
+ * AI-sökningen (pluginen cyklavandra-ai-sok). Tom om den inte är aktiv.
+ *
+ * Platshållare och knapptext skickas bara med när de är språkets egna. Tomma, eller samma som
+ * standardspråkets (oöversatta), utelämnas – då använder AI-sök sina inbyggda texter på språket.
+ */
+function cvfs_search_box( $s, $lang = '' ) {
 	if ( ! shortcode_exists( 'cv_ai_sok' ) ) {
 		return '';
 	}
-	return do_shortcode(
-		sprintf(
-			'[cv_ai_sok platshallare="%s" knapp="%s"]',
-			str_replace( array( '"', '[', ']' ), '', $s['hero']['placeholder'] ),
-			str_replace( array( '"', '[', ']' ), '', $s['hero']['button'] )
-		)
-	);
+	$m     = ( '' !== $lang && ! cvfs_is_master( $lang ) ) ? cvfs_get( cvfs_default_lang() ) : null;
+	$attrs = '';
+	foreach ( array( 'placeholder' => 'platshallare', 'button' => 'knapp' ) as $k => $att ) {
+		$v = trim( str_replace( array( '"', '[', ']' ), '', (string) $s['hero'][ $k ] ) );
+		if ( '' === $v || ( $m && trim( (string) $m['hero'][ $k ] ) === $v ) ) {
+			continue;
+		}
+		$attrs .= sprintf( ' %s="%s"', $att, $v );
+	}
+	return do_shortcode( '[cv_ai_sok' . $attrs . ']' );
 }
 
 /**

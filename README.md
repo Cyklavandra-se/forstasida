@@ -81,6 +81,7 @@ Shortcode-attribut: `lang="sv"` visar ett visst språks inställningar (för tes
 
 ## Versioner
 
+- **0.11.1** – Sökrutan på andra språk: är platshållaren eller knapptexten tom eller samma som på svenska (inte översatt) används AI-söks egna texter på språket i stället för de svenska ("E.g. We are 6 people …", "Find trips").
 - **0.11.0** – Populära resor kan fyllas automatiskt från bokningarna: "Automatiskt från bokningar" visar de mest bokade resorna på egen hand de senaste veckorna (standard 10, uppdateras varje måndag från Bokningsregistret, skriptet `Populara.gs` i projektet Bokningar), påfyllt med den egna listan. Guidade och opublicerade resor sorteras bort, och resor kan markeras "Visa aldrig". Bara resornas adresser och antal skickas – inga personuppgifter.
 - **0.10.0** – Guidade resor har tre lägen per språk: Fullt (svenska och norska), Som referens (standard för övriga språk: bara rutan, sist i raden, med svensk flagga och "Guided in Swedish" o.s.v., länk till den svenska översikten) och Dold. Ersätter kryssrutan "Visa guidade resor".
 - **0.9.3** – De tre rutorna (Guidade resor, Cykla, Vandra) kan också ligga i en rad i sidled, med av/på för dator och mobil under "2. Tre rutor". Standard: av på dator (alla får plats) och på på mobil (svep).

@@ -150,7 +150,7 @@ Som AI-sök: pusha till `main` → GitHub Release med tagg `vX.Y.Z` → workflow
 `cyklavandra-forstasida.zip` → Pär installerar via Tillägg → Ladda upp → "Ersätt nuvarande".
 Påminn om att ladda ner pluginens zip, inte "Source code (zip)".
 
-## Läge (0.11.0)
+## Läge (0.11.1)
 
 Första uppgiften är gjord. Arkitektur:
 
@@ -244,6 +244,8 @@ Nya förstasidan är i drift sedan 26 nov 2026: shortcoden ligger på de befintl
 0.10.0: `guided_mode` ersätter `show_guided` (som finns kvar, härledd: hidden → 0). `cvfs_guided_mode($s)`. I reference: mallen lägger guided-rutan sist och skriver ut `.cvfs-se` (SVG-flagga – inte emoji, Windows visar "SE"), `cvfs_view_data` sätter rutans URL till standardspråkets (oöversatta) URL, guidade kort/sektion renderas inte. Översättningen tar med rutans texter (`$gd`) men inte sektionens (`$gs`). Badge-text i `cvfs_all_labels()['swedish']` per språk.
 
 0.11.0 (Pärs val: (b) mest bokade, inte senast bokade): `popular.mode` = manual | bookings, `count` 10, `exclude` (sid-id). `includes/popular.php`: REST `POST cvfs/v1/populara` med headern `X-Cvfs-Key` = option `cvfs_popular_key` (visas på svenska fliken), sparar `cvfs_popular` {time, weeks, items[url,name,count,year,last,page]} och tömmer WP Fastest Cache. `cvfs_popular_rows()` = listans självguidade publicerade sidor minus exclude, påfyllt med manuella listan, egna texter per id. Följande språk via `cvfs_master_trips`. Avsändaren: `apps-script/registret/Populara.gs` i repot **Cyklavandra-se/bokningar** (`skickaPopulara`, `installeraPopulara` måndag 04 Europe/Stockholm, `visaPopulara`; skriptegenskap `CVFS_POPULAR_KEY`). Räknar Inkommen senaste 12 veckor, hoppar över Avbokad/Huvudbokning, kod → "Vår hemsida" i Booking Codes. Bokningar pushas till Apps Script automatiskt från `main` – därför i egen gren. Testad på /dev 29 nov 2026: `visaPopulara` gav 19 resor (två med 2 bokningar, resten 1) – bokningsregistret är ett nytt system från hösten 2026, så underlaget är tunt och ordningen skiftar mellan veckorna. Pär valde att behålla 12 veckor. Hur det fungerar i detalj: CLAUDE.md i Bokningar, avsnittet "Populära resor till förstasidan".
+
+0.11.1: engelska sidan visade svensk platshållare och knapp i sökrutan (fälten var oöversatta, kopior av svenskan, och skickades som attribut till `[cv_ai_sok]`, som då inte använder sina egna språktexter). `cvfs_search_box($s, $lang)` utelämnar `platshallare`/`knapp` när de är tomma eller identiska med standardspråkets – AI-sök har inbyggda texter per språk (`includes/i18n.php` där).
 
 Nästa steg: Pär kör "Spara och översätt" för en/da/fi/is, kontrollerar flikarna och gör startsidan per språk (WPML-översättning av "Hem" med `[cv_forstasida]`).
 

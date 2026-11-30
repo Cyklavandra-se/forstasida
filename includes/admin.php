@@ -471,7 +471,7 @@ function cvfs_admin_page() {
 				?>
 				<?php
 				cvfs_f_text( 'cvfs[hero][placeholder]', $s['hero']['placeholder'], 'AI-sök: platshållare', array( 'wide' => true ) );
-				cvfs_f_text( 'cvfs[hero][button]', $s['hero']['button'], 'AI-sök: knapptext', array( 'desc' => 'Exempelfrågorna ställs in i pluginen AI-sök.' ) );
+				cvfs_f_text( 'cvfs[hero][button]', $s['hero']['button'], 'AI-sök: knapptext', array( 'desc' => 'Exempelfrågorna ställs in i pluginen AI-sök. Lämnas platshållaren eller knapptexten tom (eller samma som på svenska) används AI-söks egen text på språket.' ) );
 				?>
 			</table>
 			<?php cvfs_sec_close(); ?>
