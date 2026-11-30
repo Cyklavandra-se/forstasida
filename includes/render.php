@@ -49,11 +49,10 @@ function cvfs_view_data( $lang ) {
 	if ( 'bookings' === ( $s['popular']['mode'] ?? '' ) ) {
 		$s['popular']['trips'] = cvfs_popular_rows( $s );
 	}
-	// Guidade resor: fullt, som referens (bara rutan, sist, länk till svenska översikten) eller dolt.
+	// Guidade resor: fullt, som referens (bara rutan, sist, med svensk flagga) eller dolt.
+	// Rutans länk som de andra rutorna: följer språket svenska → samma sida på språket (WPML),
+	// annars den svenska; följer det inte → språkets egen adress.
 	$gmode = cvfs_guided_mode( $s );
-	if ( 'reference' === $gmode ) {
-		$s['paths']['guided']['url'] = cvfs_get( cvfs_default_lang() )['paths']['guided']['url'];
-	}
 	$news_auto  = in_array( $s['news']['mode'], array( 'auto', 'random' ), true );
 	$news_trips = $news_auto ? cvfs_auto_news( $s, $lang ) : $s['news']['trips'];
 	// Slumpläge: alla kort skrivs ut, webbläsaren visar `count` av dem i slumpmässig ordning.

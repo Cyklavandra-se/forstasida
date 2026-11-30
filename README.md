@@ -12,7 +12,7 @@ ett per språk (WPML). Ersätter den handbyggda prototypen "Ny förstasida" (pag
   prototypens texter och resor.
 - **Språkregel:** guidade resor visas fullt på svenska och norska. Övriga språk visar dem
   "som referens": bara rutan, sist, med svensk flagga och "Guidning på svenska" på språket,
-  länk till den svenska översikten. Kan också döljas helt. Väljs per språk under Allmänt.
+  länk till översikten på språket (den svenska om den inte är översatt). Kan också döljas helt. Väljs per språk under Allmänt.
 - **Resekort:** välj resor bland sidor taggade `guidad` / `självguidad`, dra för att sortera.
   Titel, utvald bild och länk hämtas från sidan (i andra språk via WPML). Kortrubrik,
   metarad, pris och bild kan skrivas över per kort. Saknas en översättning visas inte kortet
@@ -81,6 +81,7 @@ Shortcode-attribut: `lang="sv"` visar ett visst språks inställningar (för tes
 
 ## Versioner
 
+- **0.11.2** – Rutan "Guidade resor" på språk där guidade resor visas som referens (engelska, danska, finska, isländska) länkar nu till översikten på språket, som de andra rutorna – den svenska bara om sidan inte är översatt i WPML. Märket "Guided in Swedish" med flaggan är kvar.
 - **0.11.1** – Sökrutan på andra språk: är platshållaren eller knapptexten tom eller samma som på svenska (inte översatt) används AI-söks egna texter på språket i stället för de svenska ("E.g. We are 6 people …", "Find trips").
 - **0.11.0** – Populära resor kan fyllas automatiskt från bokningarna: "Automatiskt från bokningar" visar de mest bokade resorna på egen hand de senaste veckorna (standard 10, uppdateras varje måndag från Bokningsregistret, skriptet `Populara.gs` i projektet Bokningar), påfyllt med den egna listan. Guidade och opublicerade resor sorteras bort, och resor kan markeras "Visa aldrig". Bara resornas adresser och antal skickas – inga personuppgifter.
 - **0.10.0** – Guidade resor har tre lägen per språk: Fullt (svenska och norska), Som referens (standard för övriga språk: bara rutan, sist i raden, med svensk flagga och "Guided in Swedish" o.s.v., länk till den svenska översikten) och Dold. Ersätter kryssrutan "Visa guidade resor".

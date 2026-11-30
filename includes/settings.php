@@ -268,7 +268,7 @@ function cvfs_defaults( $lang = 'sv' ) {
 	// Språkregeln: guidade resor bara på svenska och norska (guidningen sker på svenska).
 	$d['show_guided'] = in_array( cvfs_norm_lang( $lang ), array( 'sv', 'nb' ), true ) ? 1 : 0;
 	// full = som på svenska; reference = bara rutan, sist, med svensk flagga och "Guidning på
-	// svenska", länk till den svenska översikten; hidden = inget om guidade resor.
+	// svenska", länk till översikten på språket (svenska om den saknas); hidden = inget om guidade resor.
 	$d['guided_mode'] = $d['show_guided'] ? 'full' : 'reference';
 
 	// Andra språk följer standardspråkets resor, bilder och länkar (se includes/follow.php).
