@@ -168,7 +168,16 @@ $cvfs_mobile  = array_values( array_filter( array_map( 'esc_url_raw', (array) $s
 		</div>
 	<?php endif; ?>
 
-	<?php /* 7. Nyhetsbrev (senaste inläggen) */ ?>
+	<?php /* 7. Karta över resorna (pluginens [resekarta]) */ ?>
+	<?php if ( $map ) : ?>
+		<div class="cvfs-band cvfs-mapband">
+			<div class="cvfs-wrap cvfs-map">
+				<?php echo $map; // phpcs:ignore WordPress.Security.EscapeOutput -- HTML från [resekarta]. ?>
+			</div>
+		</div>
+	<?php endif; ?>
+
+	<?php /* 8. Nyhetsbrev (senaste inläggen) */ ?>
 	<?php if ( $posts ) : ?>
 		<div class="cvfs-wrap cvfs-sec cvfs-blogsec">
 			<?php $cvfs_head( $s['blog']['title'], $s['blog']['link_text'], $s['blog']['url'] ); ?>
@@ -195,14 +204,6 @@ $cvfs_mobile  = array_values( array_filter( array_map( 'esc_url_raw', (array) $s
 		</div>
 	<?php endif; ?>
 
-	<?php /* 8. Karta över resorna (pluginens [resekarta]) */ ?>
-	<?php if ( $map ) : ?>
-		<div class="cvfs-band cvfs-mapband">
-			<div class="cvfs-wrap cvfs-map">
-				<?php echo $map; // phpcs:ignore WordPress.Security.EscapeOutput -- HTML från [resekarta]. ?>
-			</div>
-		</div>
-	<?php endif; ?>
 
 	<?php /* 9. Band "Följ oss" */ ?>
 	<div class="cvfs-wrap">

@@ -7,7 +7,7 @@ ett per språk (WPML). Ersätter den handbyggda prototypen "Ny förstasida" (pag
 
 - **Shortcode `[cv_forstasida]`** renderar hela förstasidan för sidans WPML-språk:
   hero med AI-sökning, tre rutor, faktarad, aktuella guidade resor, populära resor på egen
-  hand, nyheter, senaste blogginläggen, kartan över resorna (`[resekarta]`) och bandet "Följ oss".
+  hand, nyheter, kartan över resorna (`[resekarta]`), senaste blogginläggen och bandet "Följ oss".
 - **Cykla&Vandra → Förstasida**, en flik per aktivt språk. Svenska standardvärden =
   prototypens texter och resor.
 - **Språkregel:** guidade resor visas fullt på svenska och norska. Övriga språk visar dem
@@ -81,6 +81,7 @@ Shortcode-attribut: `lang="sv"` visar ett visst språks inställningar (för tes
 
 ## Versioner
 
+- **0.12.0** – Kartan ligger nu mellan nyheterna och blogginläggen, i en egen del "7. Karta" i inställningarna (med "Följ svenska"). Efter nyheterna blir den en del av samma ljusgrå yta. Blogginläggen är del 8 och bandet "Följ oss" del 9. Kartans av/på-val följer med från tidigare versioner.
 - **0.11.2** – Rutan "Guidade resor" på språk där guidade resor visas som referens (engelska, danska, finska, isländska) länkar nu till översikten på språket, som de andra rutorna – den svenska bara om sidan inte är översatt i WPML. Märket "Guided in Swedish" med flaggan är kvar.
 - **0.11.1** – Sökrutan på andra språk: är platshållaren eller knapptexten tom eller samma som på svenska (inte översatt) används AI-söks egna texter på språket i stället för de svenska ("E.g. We are 6 people …", "Find trips").
 - **0.11.0** – Populära resor kan fyllas automatiskt från bokningarna: "Automatiskt från bokningar" visar de mest bokade resorna på egen hand de senaste veckorna (standard 10, uppdateras varje måndag från Bokningsregistret, skriptet `Populara.gs` i projektet Bokningar), påfyllt med den egna listan. Guidade och opublicerade resor sorteras bort, och resor kan markeras "Visa aldrig". Bara resornas adresser och antal skickas – inga personuppgifter.

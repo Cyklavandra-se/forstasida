@@ -169,8 +169,10 @@
 .cvfs-card h2.cvfs-bt a{color:#1C2620!important}
 .cvfs-card p.cvfs-ex{margin:14px 0 20px;font-size:15px;line-height:1.5;color:#3A463F}
 
-/* Kartan ovanför bandet "Följ oss", på ljusgrå botten i full bredd som de andra banden. */
+/* Kartan mellan nyheterna och blogginläggen, på ljusgrå botten i full bredd som de andra banden. */
 .cvfs-band.cvfs-mapband{padding:56px 0}
+/* Kartan direkt efter nyheternas gråa band: samma gråa yta, utan vit glipa (0.12.0). */
+.cvfs-band:not(.cvfs-mapband)+.cvfs-band.cvfs-mapband{margin-top:0;padding-top:0}
 .cvfs-map iframe{display:block;width:100%;border:0;border-radius:20px;overflow:hidden}
 
 /* Nyheter i slumpläge: kort som inte valts ut. */

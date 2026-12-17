@@ -87,7 +87,7 @@ function cvfs_view_data( $lang ) {
  * när kunden söker – på förstasidan ska den synas hela tiden, så klassen tas bort här.
  */
 function cvfs_map_html( $s ) {
-	if ( empty( $s['band']['show_map'] ) || ! shortcode_exists( 'resekarta' ) ) {
+	if ( empty( $s['map']['show'] ) || ! shortcode_exists( 'resekarta' ) ) {
 		return '';
 	}
 	$html = (string) do_shortcode( '[resekarta]' );

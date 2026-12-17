@@ -192,9 +192,12 @@ function cvfs_defaults( $lang = 'sv' ) {
 			'date_format' => 'j F Y',
 		),
 
+		// Kartan över resorna ([resekarta]), mellan nyheterna och blogginläggen.
+		'map'         => array(
+			'show' => 1,
+		),
+
 		'band'        => array(
-			// Kartan över resorna ([resekarta]) under bandet.
-			'show_map' => 1,
 			'title'   => 'Följ oss och få inspiration!',
 			'text'    => 'Bilder, tips och nyheter från våra resor.',
 			'buttons' => array(
@@ -529,6 +532,16 @@ function cvfs_get( $lang = null ) {
 	$lang = $lang ? $lang : cvfs_current_lang();
 	$all  = get_option( CVFS_OPTION, array() );
 	$saved = is_array( $all ) && isset( $all[ $lang ] ) ? $all[ $lang ] : array();
+	// Före 0.12.0 låg kartans av/på under bandet (band.show_map).
+	if ( ! isset( $saved['map'] ) && isset( $saved['band']['show_map'] ) ) {
+		$saved['map'] = array( 'show' => (int) $saved['band']['show_map'] );
+	}
+	if ( isset( $saved['band']['show_map'] ) ) {
+		unset( $saved['band']['show_map'] );
+	}
+	if ( isset( $saved['follow'] ) && ! isset( $saved['follow']['map'] ) && isset( $saved['follow']['band'] ) ) {
+		$saved['follow']['map'] = $saved['follow']['band'];
+	}
 	return cvfs_merge( cvfs_defaults( $lang ), $saved );
 }
 
@@ -679,9 +692,12 @@ function cvfs_sanitize( $in, $lang ) {
 		'date_format' => cvfs_clean_text( $b['date_format'] ?? 'j F Y' ),
 	);
 
+	$out['map'] = array(
+		'show' => empty( $in['map']['show'] ) ? 0 : 1,
+	);
+
 	$bd          = $in['band'] ?? array();
 	$out['band'] = array(
-		'show_map' => empty( $bd['show_map'] ) ? 0 : 1,
 		'title'   => cvfs_clean_text( $bd['title'] ?? '' ),
 		'text'    => cvfs_clean_text( $bd['text'] ?? '' ),
 		'buttons' => array(),

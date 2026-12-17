@@ -150,7 +150,7 @@ Som AI-sök: pusha till `main` → GitHub Release med tagg `vX.Y.Z` → workflow
 `cyklavandra-forstasida.zip` → Pär installerar via Tillägg → Ladda upp → "Ersätt nuvarande".
 Påminn om att ladda ner pluginens zip, inte "Source code (zip)".
 
-## Läge (0.11.2)
+## Läge (0.12.0)
 
 Första uppgiften är gjord. Arkitektur:
 
@@ -248,6 +248,8 @@ Nya förstasidan är i drift sedan 26 nov 2026: shortcoden ligger på de befintl
 0.11.1: engelska sidan visade svensk platshållare och knapp i sökrutan (fälten var oöversatta, kopior av svenskan, och skickades som attribut till `[cv_ai_sok]`, som då inte använder sina egna språktexter). `cvfs_search_box($s, $lang)` utelämnar `platshallare`/`knapp` när de är tomma eller identiska med standardspråkets – AI-sök har inbyggda texter per språk (`includes/i18n.php` där).
 
 0.11.2: Pär ville att guided-rutan i referensläget länkar till språkets egen sida. `cvfs_view_data` skriver inte längre över `paths.guided.url` med standardspråkets adress – samma regler som övriga rutor (följer → `cvfs_translate_url`, faller tillbaka på svenska adressen om sidan saknar översättning; annars språkets eget fält).
+
+0.12.0 (Pärs önskan): kartan flyttad upp mellan nyheterna och bloggen, egen del "7. Karta" i admin (blogg 8, band "Följ oss" 9). Inställningen heter `map.show` (förut `band.show_map`) med egen follow-sektion `map` (i `cvfs_follow_sections`). `cvfs_get` flyttar sparat `band.show_map` → `map.show` och `follow.band` → `follow.map` om de nya saknas. CSS: `.cvfs-band:not(.cvfs-mapband)+.cvfs-band.cvfs-mapband{margin-top:0;padding-top:0}` – direkt efter nyheternas gråa band blir kartan samma gråa yta (annars egen grå band med 56 px padding som förut).
 
 Nästa steg: Pär kör "Spara och översätt" för en/da/fi/is, kontrollerar flikarna och gör startsidan per språk (WPML-översättning av "Hem" med `[cv_forstasida]`).
 
