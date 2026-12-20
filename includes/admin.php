@@ -472,20 +472,8 @@ function cvfs_admin_page() {
 				<?php
 				cvfs_f_text( 'cvfs[hero][placeholder]', $s['hero']['placeholder'], 'AI-sök: platshållare', array( 'wide' => true ) );
 				cvfs_f_text( 'cvfs[hero][button]', $s['hero']['button'], 'AI-sök: knapptext', array( 'desc' => 'Exempelfrågorna ställs in i pluginen AI-sök. Lämnas platshållaren eller knapptexten tom (eller samma som på svenska) används AI-söks egen text på språket.' ) );
-				$cvfs_sl = cvfs_slogan_builtin( $lang );
-				cvfs_f_check( 'cvfs[slogan][show]', $s['slogan']['show'], 'Slogan under bilden', '' !== $cvfs_sl ? 'Visa raden som förklarar namnet Cykla & Vandra under bilden (syns även när kunden söker)' : 'Visa raden som förklarar namnet Cykla & Vandra under bilden – det finns ingen inbyggd text på det här språket, så raden visas bara om du skriver en egen text nedan' );
-				cvfs_f_text(
-					'cvfs[slogan][text]',
-					$s['slogan']['text'],
-					'Slogan: egen text',
-					array(
-						'wide'        => true,
-						'placeholder' => '' !== $cvfs_sl ? $cvfs_sl : 'Ingen rad på det här språket',
-						'desc'        => 'Tomt = den inbyggda texten (visas i rutan). "Cykla & Vandra" blir fetstil. Översätts aldrig automatiskt.',
-					)
-				);
 				$cvfs_bb = cvfs_bubble_builtin( $lang );
-				cvfs_f_check( 'cvfs[bubble][show]', $s['bubble']['show'], 'Namnbubbla vid logotypen', ( '' !== $cvfs_bb ? 'Visa en liten pratbubbla vid logotypen som förklarar namnet – på alla sidor på språket, en gång per besökare' : 'Visa en liten pratbubbla vid logotypen som förklarar namnet – det finns ingen inbyggd text på det här språket, så bubblan visas bara om du skriver en egen text nedan' ) . '. Inloggade ser den inte; testa med ?visa_namnbubbla=1 i adressen.' );
+				cvfs_f_check( 'cvfs[bubble][show]', $s['bubble']['show'], 'Namnbubbla vid logotypen', ( '' !== $cvfs_bb ? 'Visa en liten pratbubbla vid logotypen som förklarar namnet – på alla sidor på språket. Den ligger kvar tills besökaren stänger den och visas sedan inte igen' : 'Visa en liten pratbubbla vid logotypen som förklarar namnet – det finns ingen inbyggd text på det här språket, så bubblan visas bara om du skriver en egen text nedan' ) . '. Inloggade ser den inte; testa med ?visa_namnbubbla=1 i adressen.' );
 				cvfs_f_text(
 					'cvfs[bubble][text]',
 					$s['bubble']['text'],

@@ -92,10 +92,6 @@ $cvfs_mobile  = array_values( array_filter( array_map( 'esc_url_raw', (array) $s
 		<script>(function(){var d=<?php echo wp_json_encode( $cvfs_images ); ?>,m=<?php echo wp_json_encode( $cvfs_mobile ); ?>,a=(m.length&&window.matchMedia&&window.matchMedia("(max-width:700px)").matches)||!d.length?m:d,e=document.querySelector(".cvfs-hero");if(e&&a.length){e.style.setProperty("--cvfs-hero-img","url("+a[Math.floor(Math.random()*a.length)]+")");}})();</script>
 	<?php endif; ?>
 
-	<?php /* Raden som förklarar namnet – syns alltid (inte cvai-dolj). */ ?>
-	<?php if ( $slogan ) : ?>
-		<div class="cvfs-slogan"><?php echo $slogan; // phpcs:ignore WordPress.Security.EscapeOutput -- escapad i cvfs_slogan_html(). ?></div>
-	<?php endif; ?>
 
 	<?php /* 2. Tre rutor + 3. faktarad */ ?>
 	<div class="cvfs-wrap">

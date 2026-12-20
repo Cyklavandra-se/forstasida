@@ -3,8 +3,9 @@
  * Pratbubbla vid logotypen som förklarar namnet Cykla & Vandra (0.15.0).
  *
  * Visas på alla sidor (wp_footer) på språk där namnet inte förstås, en gång per besökare
- * (localStorage `cv_namnbubbla_visad`, ingen cookie). Dyker upp 1,5 s efter att sidan laddats,
- * försvinner efter 7 s eller vid klick/×/Esc. Placeras under logotypen (.fusion-logo); på mobil
+ * (localStorage `cv_namnbubbla_visad`, ingen cookie). Dyker upp 1,5 s efter att sidan laddats och
+ * ligger kvar tills besökaren stänger den (klick/×/Esc) – först då sparas att den är visad, så den
+ * kommer tillbaka på nästa sida om den inte stängts (Pärs beslut 0.15.0). Placeras under logotypen (.fusion-logo); på mobil
  * under headern. Hittas ingen synlig logotyp visas inget. Inloggade ser den inte, utom med
  * ?visa_namnbubbla=1 (som också struntar i localStorage – för test).
  *
@@ -90,19 +91,19 @@ function cvfs_bubble_footer() {
 
 	$js = '(function(){var K="cv_namnbubbla_visad",F=' . ( $force ? 'true' : 'false' ) . '||/[?&]visa_namnbubbla=1/.test(location.search),T=' . wp_json_encode( $html ) . ',X=' . wp_json_encode( cvfs_bubble_close_label( $lang ) ) . ';'
 		. 'try{if(!F&&localStorage.getItem(K))return}catch(e){}'
-		. 'function vis(e){var r=e.getBoundingClientRect();return e.offsetParent!==null&&r.width>0&&r.height>0&&r.bottom>0&&r.top<innerHeight}'
-		. 'function go(){var L=[].filter.call(document.querySelectorAll(".fusion-logo"),vis)[0];if(!L)return;'
+		. 'function vis(e){var r=e.getBoundingClientRect();return e.offsetParent!==null&&r.width>0&&r.height>0}'
+		. 'var b,d=0;'
+		. 'function place(){var L=[].filter.call(document.querySelectorAll(".fusion-logo"),vis)[0];if(!L){b.style.display="none";return}b.style.display="";'
 		. 'var im=[].filter.call(L.querySelectorAll("img"),vis)[0]||L,r=im.getBoundingClientRect(),m=window.matchMedia&&matchMedia("(max-width:700px)").matches,h=L.closest(".fusion-header,.fusion-header-wrapper,header"),'
-		. 'top=(m&&h?h.getBoundingClientRect().bottom:r.bottom)+12;'
-		. 'var b=document.createElement("div");b.className="cvnb";b.setAttribute("role","status");b.setAttribute("aria-live","polite");'
-		. 'b.innerHTML="<span class=\"cvnb-t\">"+T+"</span><button type=\"button\" class=\"cvnb-x\" aria-label=\""+X+"\">\u00d7</button><span class=\"cvnb-p\" aria-hidden=\"true\"></span>";'
-		. 'document.body.appendChild(b);var vw=document.documentElement.clientWidth,w=b.offsetWidth,left=m?12:Math.max(12,Math.min(r.left,vw-w-12)),c=Math.max(20,Math.min(w-20,r.left+Math.min(r.width/2,90)-left));'
-		. 'b.style.left=(left+scrollX)+"px";b.style.top=(top+scrollY)+"px";b.querySelector(".cvnb-p").style.left=c+"px";b.style.setProperty("--cvnb-o",c+"px");'
-		. 'try{localStorage.setItem(K,"1")}catch(e){}'
-		. 'var t,d=0;function hide(){if(d)return;d=1;clearTimeout(t);b.classList.remove("cvnb-in");b.classList.add("cvnb-out");setTimeout(function(){b.parentNode&&b.parentNode.removeChild(b)},400);document.removeEventListener("keydown",esc)}'
+		. 'top=(m&&h?h.getBoundingClientRect().bottom:r.bottom)+12,vw=document.documentElement.clientWidth,w=b.offsetWidth,left=m?12:Math.max(12,Math.min(r.left,vw-w-12)),c=Math.max(20,Math.min(w-20,r.left+Math.min(r.width/2,90)-left));'
+		. 'b.style.left=(left+scrollX)+"px";b.style.top=(top+scrollY)+"px";b.querySelector(".cvnb-p").style.left=c+"px";b.style.setProperty("--cvnb-o",c+"px")}'
+		. 'function hide(){if(d)return;d=1;try{localStorage.setItem(K,"1")}catch(e){}b.classList.remove("cvnb-in");b.classList.add("cvnb-out");setTimeout(function(){b.parentNode&&b.parentNode.removeChild(b)},400);document.removeEventListener("keydown",esc);removeEventListener("resize",place)}'
 		. 'function esc(e){if(e.key==="Escape")hide()}'
-		. 'b.addEventListener("click",hide);document.addEventListener("keydown",esc);'
-		. 'requestAnimationFrame(function(){requestAnimationFrame(function(){b.classList.add("cvnb-in")})});t=setTimeout(hide,7000)}'
+		. 'function go(){var L=[].filter.call(document.querySelectorAll(".fusion-logo"),vis)[0];if(!L)return;var r=L.getBoundingClientRect();if(r.bottom<=0||r.top>=innerHeight)return;'
+		. 'b=document.createElement("div");b.className="cvnb";b.setAttribute("role","status");b.setAttribute("aria-live","polite");'
+		. 'b.innerHTML="<span class=\"cvnb-t\">"+T+"</span><button type=\"button\" class=\"cvnb-x\" aria-label=\""+X+"\">\u00d7</button><span class=\"cvnb-p\" aria-hidden=\"true\"></span>";'
+		. 'document.body.appendChild(b);place();b.addEventListener("click",hide);document.addEventListener("keydown",esc);addEventListener("resize",place);'
+		. 'requestAnimationFrame(function(){requestAnimationFrame(function(){b.classList.add("cvnb-in")})})}'
 		. 'function start(){setTimeout(go,1500)}'
 		. 'if(document.readyState==="complete")start();else window.addEventListener("load",start)})();';
 
