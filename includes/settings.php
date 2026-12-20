@@ -70,6 +70,13 @@ function cvfs_defaults( $lang = 'sv' ) {
 			'text' => '',
 		),
 
+		// Pratbubblan vid logotypen (alla sidor, en gång per besökare). Tom text = den inbyggda
+		// (cvfs_bubble_builtin i bubble.php). Språk utan inbyggd text får ingen bubbla.
+		'bubble'      => array(
+			'show' => 1,
+			'text' => '',
+		),
+
 		'paths'       => array(
 			'guided' => array(
 				'title'     => 'Guidade resor',
@@ -668,6 +675,11 @@ function cvfs_sanitize( $in, $lang ) {
 	$out['slogan'] = array(
 		'show' => empty( $in['slogan']['show'] ) ? 0 : 1,
 		'text' => cvfs_clean_text( $in['slogan']['text'] ?? '' ),
+	);
+
+	$out['bubble'] = array(
+		'show' => empty( $in['bubble']['show'] ) ? 0 : 1,
+		'text' => cvfs_clean_text( $in['bubble']['text'] ?? '' ),
 	);
 
 	$out['paths'] = array();

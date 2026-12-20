@@ -484,6 +484,18 @@ function cvfs_admin_page() {
 						'desc'        => 'Tomt = den inbyggda texten (visas i rutan). "Cykla & Vandra" blir fetstil. Översätts aldrig automatiskt.',
 					)
 				);
+				$cvfs_bb = cvfs_bubble_builtin( $lang );
+				cvfs_f_check( 'cvfs[bubble][show]', $s['bubble']['show'], 'Namnbubbla vid logotypen', ( '' !== $cvfs_bb ? 'Visa en liten pratbubbla vid logotypen som förklarar namnet – på alla sidor på språket, en gång per besökare' : 'Visa en liten pratbubbla vid logotypen som förklarar namnet – det finns ingen inbyggd text på det här språket, så bubblan visas bara om du skriver en egen text nedan' ) . '. Inloggade ser den inte; testa med ?visa_namnbubbla=1 i adressen.' );
+				cvfs_f_text(
+					'cvfs[bubble][text]',
+					$s['bubble']['text'],
+					'Namnbubbla: egen text',
+					array(
+						'wide'        => true,
+						'placeholder' => '' !== $cvfs_bb ? $cvfs_bb : 'Ingen bubbla på det här språket',
+						'desc'        => 'Tomt = den inbyggda texten (visas i rutan). "Cykla & Vandra" blir fetstil. Översätts aldrig automatiskt.',
+					)
+				);
 				?>
 			</table>
 			<?php cvfs_sec_close(); ?>

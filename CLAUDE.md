@@ -150,7 +150,7 @@ Som AI-sök: pusha till `main` → GitHub Release med tagg `vX.Y.Z` → workflow
 `cyklavandra-forstasida.zip` → Pär installerar via Tillägg → Ladda upp → "Ersätt nuvarande".
 Påminn om att ladda ner pluginens zip, inte "Source code (zip)".
 
-## Läge (0.14.1)
+## Läge (0.15.0)
 
 Första uppgiften är gjord. Arkitektur:
 
@@ -256,6 +256,8 @@ Nya förstasidan är i drift sedan 26 nov 2026: shortcoden ligger på de befintl
 0.14.0 (Pärs specifikation): slogan under herobilden som förklarar namnet. Fasta texter i `cvfs_slogan_texts()` (settings.php) för sv, en, fi, es, ca, de – **får inte ändras eller översättas om**. no/nb, da, is och nya språk har ingen rad. Inställning `slogan` = {show: 1, text: ''} per språk (följer inte svenskan, tas inte med i översättningen). Tom text = `cvfs_slogan_builtin($lang)` (via `cvfs_norm_lang`, så `no` → nb → ingen rad). `cvfs_slogan_html()` escapar och sätter `<strong>` runt "Cykla &amp; Vandra". Mallen: `div.cvfs-slogan` direkt efter heron (och bildskriptet), före rutorna – utanför heron, ingen `cvai-dolj`, syns alltid. CSS sist i filen: 14 px under bilden (margin-top −6 mot heronas 20), 16 px (mobil 14), #5B6B62, fetstil #1C2620; rutorna under får padding-top 40 (rail-d: margin 24 + padding 16), så avståndet bild→rutor blir 78 px (förut 84). Testat genom att lägga in raden i live-sidan (1440 och 390 px). Inte släppt förrän Pär säger "släpp".
 
 0.14.1: efter 0.14.0 skickade WP Fastest Cache den nya HTML:en med en gammal sammanslagen CSS-fil (`wpfc-minified/…`, utan `.cvfs-slogan`) till vanliga webbläsare, så raden låg till vänster utan stil (curl utan webbläsar-UA får den omslagna `forstasida.css?ver=…` och såg rätt ut – testa med Chrome-UA/Playwright). Huvudfilen: på `init`, om optionen `cvfs_version` ≠ `CVFS_VERSION` → spara och `wpfc_clear_all_cache( true )` (true = även minifierade filer).
+
+0.15.0 (Pärs specifikation): pratbubbla vid logotypen, `includes/bubble.php`. Fasta texter i `cvfs_bubble_texts()` för en, fi, es, ca, de (sv/no/da/is/nya språk: ingen bubbla). Inställning `bubble` = {show: 1, text: ''} per språk (egen, följer inte svenskan, översätts inte), fälten ligger under Hero i admin. `wp_footer` skriver ut inline `<style>` + `<script>` på **alla sidor** (inte bara förstasidan); inte för inloggade utom med `?visa_namnbubbla=1` (som också struntar i localStorage). Skriptet: 1,5 s efter `load` → första synliga `.fusion-logo` (annars ingen bubbla), absolut placerad 12 px under logotypens bild (mobil ≤ 700 px: under headern, vänster 12, max 260 px), z-index 10010 (under Avadas header 10011, så menyerna ligger över), pil mot logotypen, studs-in, stängs efter 7 s / klick / × / Esc, `prefers-reduced-motion` utan animation. `localStorage` `cv_namnbubbla_visad` sätts när den visas (try/catch, ingen cookie). Testat genom att lägga in utdata på live-sidan (1440, 1100, Pixel 7). Inte släppt förrän Pär säger "släpp".
 
 Nästa steg: Pär kör "Spara och översätt" för en/da/fi/is/de/es/ca, kontrollerar flikarna och gör startsidan per språk (WPML-översättning av "Hem" med `[cv_forstasida]`).
 
