@@ -150,7 +150,7 @@ Som AI-sök: pusha till `main` → GitHub Release med tagg `vX.Y.Z` → workflow
 `cyklavandra-forstasida.zip` → Pär installerar via Tillägg → Ladda upp → "Ersätt nuvarande".
 Påminn om att ladda ner pluginens zip, inte "Source code (zip)".
 
-## Läge (0.15.1)
+## Läge (0.15.2)
 
 Första uppgiften är gjord. Arkitektur:
 
@@ -262,6 +262,8 @@ Nya förstasidan är i drift sedan 26 nov 2026: shortcoden ligger på de befintl
 **Sloganraden från 0.14.0 är borttagen i 0.15.0** (Pär: "vi behåller BARA pratbubblan"): mall, CSS, inställning `slogan`, adminfält och `cvfs_slogan_*` är borta. Sparade `slogan`-värden ignoreras och försvinner vid nästa sparning. Inte släppt förrän Pär säger "släpp".
 
 0.15.1: bubblan placeras 16 px under överkanten av `.cvfs-hero` (andra sidor: `#main`), minst under headern – alltså på bilden, inte vid headerkanten. Texterna på två rader med versaler på orden (Pärs önskan): "Cykla & Vandra?\nThat's Swedish for Cycle & Hike! 🙂" m.fl. i `cvfs_bubble_texts()`; `cvfs_bubble_html` delar på radbrytning eller `|` (egen text) och sätter `<br>`. Obs vid test på live-sidan: den installerade bubblan finns redan där – ta bort `.cvnb` innan egen utdata läggs in.
+
+0.15.2 (Pärs iPad-skärmbild: på undersidor hamnade bubblan på innehållet, långt under logotypen): `place()` har två lägen. **Bredvid** (`cvnb-sd`, z-index 10012 över headern, pil åt vänster): inte mobil, `.fusion-main-menu` ligger under logotypen (iPad ≤ ~1080 px, Avada bryter menyn till egen rad, header 168 px) och det finns plats till höger om logotypen. **Under**: herosidor 16 px under `.cvfs-hero`, andra sidor 12 px under headern; på dator flyttas den till höger om texten i `.fusion-page-title-bar h1/h2` om den annars skulle täcka rubriken. Mobil max `min(300px, 100vw − 24px)`. Menyn: med "Info" i stället för "Information" ryms den på en rad vid 1024 px men inte vid 1080 px (Avadas menyavstånd); menynamnet ändras i WordPress, inte i pluginen.
 
 Nästa steg: Pär kör "Spara och översätt" för en/da/fi/is/de/es/ca, kontrollerar flikarna och gör startsidan per språk (WPML-översättning av "Hem" med `[cv_forstasida]`).
 
