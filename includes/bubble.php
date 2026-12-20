@@ -20,11 +20,11 @@ if ( ! defined( 'ABSPATH' ) ) {
 /** Inbyggda texter. sv, no, da: ingen bubbla. is och nya språk: ingen förrän texten är bestämd. */
 function cvfs_bubble_texts() {
 	return array(
-		'en' => 'Cykla & Vandra? That\'s Swedish for cycle & hike 🙂',
-		'fi' => 'Cykla & Vandra? Se on ruotsia ja tarkoittaa pyöräile & vaella 🙂',
-		'es' => '¿Cykla & Vandra? Es sueco: pedalear y hacer senderismo 🙂',
-		'ca' => 'Cykla & Vandra? És suec: pedalar i fer senderisme 🙂',
-		'de' => 'Cykla & Vandra? Das ist Schwedisch für Radfahren & Wandern 🙂',
+		'en' => "Cykla & Vandra?\nThat's Swedish for Cycle & Hike! 🙂",
+		'fi' => "Cykla & Vandra?\nSe on ruotsia ja tarkoittaa Pyöräile & Vaella! 🙂",
+		'es' => "¿Cykla & Vandra?\n¡Es sueco: Pedalear y Hacer senderismo! 🙂",
+		'ca' => "Cykla & Vandra?\nÉs suec: Pedalar i Fer senderisme! 🙂",
+		'de' => "Cykla & Vandra?\nDas ist Schwedisch für Radfahren & Wandern! 🙂",
 	);
 }
 
@@ -45,7 +45,10 @@ function cvfs_bubble_html( $s, $lang ) {
 	if ( '' === $text ) {
 		return '';
 	}
-	return str_replace( 'Cykla &amp; Vandra', '<strong>Cykla &amp; Vandra</strong>', esc_html( $text ) );
+	// Radbrytning: radbrytning i den inbyggda texten, " | " i en egen text (fältet är en rad).
+	$lines = array_filter( array_map( 'trim', preg_split( '/\R|\|/u', $text ) ), 'strlen' );
+	$html  = implode( '<br>', array_map( 'esc_html', $lines ) );
+	return str_replace( 'Cykla &amp; Vandra', '<strong>Cykla &amp; Vandra</strong>', $html );
 }
 
 /** "Stäng" för skärmläsare. */
@@ -79,7 +82,7 @@ function cvfs_bubble_footer() {
 	if ( '' === $html ) {
 		return;
 	}
-	$css = '.cvnb{position:absolute;z-index:10010;box-sizing:border-box;max-width:400px;background:#fff;color:#1C2620;font-family:inherit;font-size:15px;line-height:1.45;text-align:left;padding:12px 38px 12px 16px;border:1px solid #E3E6E1;border-radius:14px;box-shadow:0 8px 24px rgba(28,38,32,.14),0 1px 3px rgba(28,38,32,.08);cursor:pointer;opacity:0;transform:translateY(-8px) scale(.96);transform-origin:var(--cvnb-o,24px) 0;transition:opacity .35s ease,transform .5s cubic-bezier(.34,1.56,.64,1)}'
+	$css = '.cvnb{position:absolute;z-index:10010;box-sizing:border-box;max-width:420px;background:#fff;color:#1C2620;font-family:inherit;font-size:15px;line-height:1.45;text-align:left;padding:12px 38px 12px 16px;border:1px solid #E3E6E1;border-radius:14px;box-shadow:0 8px 24px rgba(28,38,32,.14),0 1px 3px rgba(28,38,32,.08);cursor:pointer;opacity:0;transform:translateY(-8px) scale(.96);transform-origin:var(--cvnb-o,24px) 0;transition:opacity .35s ease,transform .5s cubic-bezier(.34,1.56,.64,1)}'
 		. '.cvnb.cvnb-in{opacity:1;transform:none}'
 		. '.cvnb.cvnb-out{opacity:0;transform:translateY(-4px);transition:opacity .3s ease,transform .3s ease}'
 		. '.cvnb strong{font-weight:700;color:#1F4D3A}'
@@ -95,7 +98,7 @@ function cvfs_bubble_footer() {
 		. 'var b,d=0;'
 		. 'function place(){var L=[].filter.call(document.querySelectorAll(".fusion-logo"),vis)[0];if(!L){b.style.display="none";return}b.style.display="";'
 		. 'var im=[].filter.call(L.querySelectorAll("img"),vis)[0]||L,r=im.getBoundingClientRect(),m=window.matchMedia&&matchMedia("(max-width:700px)").matches,h=L.closest(".fusion-header,.fusion-header-wrapper,header"),'
-		. 'top=(m&&h?h.getBoundingClientRect().bottom:r.bottom)+12,vw=document.documentElement.clientWidth,w=b.offsetWidth,left=m?12:Math.max(12,Math.min(r.left,vw-w-12)),c=Math.max(20,Math.min(w-20,r.left+Math.min(r.width/2,90)-left));'
+		. 'g=document.querySelector(".cvfs-hero")||document.getElementById("main"),top=Math.max(h?h.getBoundingClientRect().bottom:r.bottom,g?g.getBoundingClientRect().top:0)+16,vw=document.documentElement.clientWidth,w=b.offsetWidth,left=m?12:Math.max(12,Math.min(r.left,vw-w-12)),c=Math.max(20,Math.min(w-20,r.left+Math.min(r.width/2,90)-left));'
 		. 'b.style.left=(left+scrollX)+"px";b.style.top=(top+scrollY)+"px";b.querySelector(".cvnb-p").style.left=c+"px";b.style.setProperty("--cvnb-o",c+"px")}'
 		. 'function hide(){if(d)return;d=1;try{localStorage.setItem(K,"1")}catch(e){}b.classList.remove("cvnb-in");b.classList.add("cvnb-out");setTimeout(function(){b.parentNode&&b.parentNode.removeChild(b)},400);document.removeEventListener("keydown",esc);removeEventListener("resize",place)}'
 		. 'function esc(e){if(e.key==="Escape")hide()}'

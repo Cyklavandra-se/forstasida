@@ -150,7 +150,7 @@ Som AI-sök: pusha till `main` → GitHub Release med tagg `vX.Y.Z` → workflow
 `cyklavandra-forstasida.zip` → Pär installerar via Tillägg → Ladda upp → "Ersätt nuvarande".
 Påminn om att ladda ner pluginens zip, inte "Source code (zip)".
 
-## Läge (0.15.0)
+## Läge (0.15.1)
 
 Första uppgiften är gjord. Arkitektur:
 
@@ -260,6 +260,8 @@ Nya förstasidan är i drift sedan 26 nov 2026: shortcoden ligger på de befintl
 0.15.0 (Pärs specifikation): pratbubbla vid logotypen, `includes/bubble.php`. Fasta texter i `cvfs_bubble_texts()` för en, fi, es, ca, de (sv/no/da/is/nya språk: ingen bubbla). Inställning `bubble` = {show: 1, text: ''} per språk (egen, följer inte svenskan, översätts inte), fälten ligger under Hero i admin. `wp_footer` skriver ut inline `<style>` + `<script>` på **alla sidor** (inte bara förstasidan); inte för inloggade utom med `?visa_namnbubbla=1` (som också struntar i localStorage). Skriptet: 1,5 s efter `load` → första synliga `.fusion-logo` (annars ingen bubbla), absolut placerad 12 px under logotypens bild (mobil ≤ 700 px: under headern, vänster 12, max 260 px), z-index 10010 (under Avadas header 10011, så menyerna ligger över), pil mot logotypen, studs-in, flyttas vid `resize`, `prefers-reduced-motion` utan animation. **Ingen automatisk stängning** (Pärs beslut): den ligger kvar tills besökaren stänger den (klick / × / Esc), och först då sätts `localStorage` `cv_namnbubbla_visad` (try/catch, ingen cookie) – stängs den inte kommer den tillbaka på nästa sida. Testat genom att lägga in utdata på live-sidan (1440, 1100, Pixel 7).
 
 **Sloganraden från 0.14.0 är borttagen i 0.15.0** (Pär: "vi behåller BARA pratbubblan"): mall, CSS, inställning `slogan`, adminfält och `cvfs_slogan_*` är borta. Sparade `slogan`-värden ignoreras och försvinner vid nästa sparning. Inte släppt förrän Pär säger "släpp".
+
+0.15.1: bubblan placeras 16 px under överkanten av `.cvfs-hero` (andra sidor: `#main`), minst under headern – alltså på bilden, inte vid headerkanten. Texterna på två rader med versaler på orden (Pärs önskan): "Cykla & Vandra?\nThat's Swedish for Cycle & Hike! 🙂" m.fl. i `cvfs_bubble_texts()`; `cvfs_bubble_html` delar på radbrytning eller `|` (egen text) och sätter `<br>`. Obs vid test på live-sidan: den installerade bubblan finns redan där – ta bort `.cvnb` innan egen utdata läggs in.
 
 Nästa steg: Pär kör "Spara och översätt" för en/da/fi/is/de/es/ca, kontrollerar flikarna och gör startsidan per språk (WPML-översättning av "Hem" med `[cv_forstasida]`).
 

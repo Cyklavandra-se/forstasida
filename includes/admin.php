@@ -480,8 +480,8 @@ function cvfs_admin_page() {
 					'Namnbubbla: egen text',
 					array(
 						'wide'        => true,
-						'placeholder' => '' !== $cvfs_bb ? $cvfs_bb : 'Ingen bubbla på det här språket',
-						'desc'        => 'Tomt = den inbyggda texten (visas i rutan). "Cykla & Vandra" blir fetstil. Översätts aldrig automatiskt.',
+						'placeholder' => '' !== $cvfs_bb ? str_replace( "\n", ' | ', $cvfs_bb ) : 'Ingen bubbla på det här språket',
+						'desc'        => 'Tomt = den inbyggda texten. Skriv " | " där raden ska brytas, t.ex. "Cykla & Vandra? | That\'s Swedish for Cycle & Hike! 🙂". "Cykla & Vandra" blir fetstil. Översätts aldrig automatiskt.',
 					)
 				);
 				?>
