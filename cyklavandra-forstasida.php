@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Cykla & Vandra – Förstasida
  * Description: Bygger förstasidan på cyklavandra.se från inställningar per språk (WPML). Använd shortcoden [cv_forstasida] på startsidan. Cykla&Vandra → Förstasida.
- * Version:     0.14.0
+ * Version:     0.14.1
  * Author:      Cykla & Vandra
  * Text Domain: cvfs
  * Requires PHP: 7.4
@@ -25,7 +25,7 @@ if ( defined( 'CVFS_VERSION' ) ) {
 	return;
 }
 
-define( 'CVFS_VERSION', '0.14.0' );
+define( 'CVFS_VERSION', '0.14.1' );
 define( 'CVFS_FILE', __FILE__ );
 define( 'CVFS_DIR', plugin_dir_path( __FILE__ ) );
 define( 'CVFS_URL', plugin_dir_url( __FILE__ ) );
@@ -39,6 +39,23 @@ require_once CVFS_DIR . 'includes/events.php';
 require_once CVFS_DIR . 'includes/popular.php';
 require_once CVFS_DIR . 'includes/render.php';
 require_once CVFS_DIR . 'includes/updater.php';
+
+/*
+ * Ny version installerad: töm WP Fastest Cache, även de sammanslagna CSS/JS-filerna.
+ * Annars kan cachen fortsätta skicka förra versionens stilar (forstasida.css) med nya sidor.
+ */
+add_action(
+	'init',
+	function () {
+		if ( get_option( 'cvfs_version' ) === CVFS_VERSION ) {
+			return;
+		}
+		update_option( 'cvfs_version', CVFS_VERSION, true );
+		if ( function_exists( 'wpfc_clear_all_cache' ) ) {
+			wpfc_clear_all_cache( true );
+		}
+	}
+);
 
 if ( is_admin() ) {
 	require_once CVFS_DIR . 'includes/admin.php';

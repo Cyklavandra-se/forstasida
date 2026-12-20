@@ -81,6 +81,7 @@ Shortcode-attribut: `lang="sv"` visar ett visst språks inställningar (för tes
 
 ## Versioner
 
+- **0.14.1** – När en ny version av pluginen installeras tömmer den WP Fastest Cache, även de sammanslagna CSS- och JS-filerna. Efter 0.14.0 fick besökare utan inloggning den nya sidan med förra versionens stilar, så sloganraden hamnade till vänster utan sin stil.
 - **0.14.0** – En kort rad under sökbilden förklarar namnet: "Hitta resa för att **Cykla & Vandra**" på svenska, "**Cykla & Vandra** – Swedish for cycle & hike" på engelska, och motsvarande på finska, spanska, katalanska och tyska. Raden syns även när kunden söker. Norska, danska och isländska har ingen rad. Texterna är fasta och översätts aldrig. De kan skrivas över per språk under "1. Hero" (tomt fält = den inbyggda texten), och raden kan slås av där (standard på).
 - **0.13.0** – Förberett för tyska, spanska och katalanska: inbyggda ord i metaraderna ("Senderismo · 8 días · Nivel 2", "Senderisme · 8 dies" …), "Guiado en sueco"/"Guiat en suec" på rutan Guidade resor, datumformat (20 de diciembre de 2026) och faktarutan läses på spanska och katalanska (Duración/Durada, Precio/Preu, desde/des de). Guidade resor visas som referens, som på finska.
 - **0.12.0** – Kartan ligger nu mellan nyheterna och blogginläggen, i en egen del "7. Karta" i inställningarna (med "Följ svenska"). Efter nyheterna blir den en del av samma ljusgrå yta. Blogginläggen är del 8 och bandet "Följ oss" del 9. Kartans av/på-val följer med från tidigare versioner.
