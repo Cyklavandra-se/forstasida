@@ -150,7 +150,7 @@ Som AI-sök: pusha till `main` → GitHub Release med tagg `vX.Y.Z` → workflow
 `cyklavandra-forstasida.zip` → Pär installerar via Tillägg → Ladda upp → "Ersätt nuvarande".
 Påminn om att ladda ner pluginens zip, inte "Source code (zip)".
 
-## Läge (0.12.0)
+## Läge (0.13.0)
 
 Första uppgiften är gjord. Arkitektur:
 
@@ -251,7 +251,9 @@ Nya förstasidan är i drift sedan 26 nov 2026: shortcoden ligger på de befintl
 
 0.12.0 (Pärs önskan): kartan flyttad upp mellan nyheterna och bloggen, egen del "7. Karta" i admin (blogg 8, band "Följ oss" 9). Inställningen heter `map.show` (förut `band.show_map`) med egen follow-sektion `map` (i `cvfs_follow_sections`). `cvfs_get` flyttar sparat `band.show_map` → `map.show` och `follow.band` → `follow.map` om de nya saknas. CSS: `.cvfs-band:not(.cvfs-mapband)+.cvfs-band.cvfs-mapband{margin-top:0;padding-top:0}` – direkt efter nyheternas gråa band blir kartan samma gråa yta (annars egen grå band med 56 px padding som förut).
 
-Nästa steg: Pär kör "Spara och översätt" för en/da/fi/is, kontrollerar flikarna och gör startsidan per språk (WPML-översättning av "Hem" med `[cv_forstasida]`).
+0.13.0: Pär lägger till **de, es, ca** i WPML. Guidade resor som finska (reference – standard för allt utom sv/nb, inget extra behövdes). `cvfs_all_labels()` har nu es och ca (de fanns), `date_format` es/ca `j \d\e F \d\e Y`, faktarutan: duración/durada/reisedauer, precio/preu, desde/des de/a partir de, días/dies. `cvfs_tr_lang_desc` har ca och is. AI-sök har egna texter för de/es/ca (i18n.php där), så sökrutan blir rätt utan översättning.
+
+Nästa steg: Pär kör "Spara och översätt" för en/da/fi/is/de/es/ca, kontrollerar flikarna och gör startsidan per språk (WPML-översättning av "Hem" med `[cv_forstasida]`).
 
 ## Första uppgiften i Claude Code
 

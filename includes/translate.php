@@ -263,7 +263,9 @@ function cvfs_tr_lang_desc( $lang ) {
 		'fi' => 'finska',
 		'nl' => 'nederländska',
 		'fr' => 'franska',
-		'es' => 'spanska',
+		'es' => 'spanska (Spanien)',
+		'ca' => 'katalanska',
+		'is' => 'isländska',
 		'it' => 'italienska',
 	);
 	$n = cvfs_norm_lang( $lang );

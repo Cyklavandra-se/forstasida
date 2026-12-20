@@ -263,6 +263,8 @@ function cvfs_defaults( $lang = 'sv' ) {
 		'is' => 'j. F Y',
 		'fi' => 'j.n.Y',
 		'en' => 'j F Y',
+		'es' => 'j \\d\\e F \\d\\e Y',
+		'ca' => 'j \\d\\e F \\d\\e Y',
 	);
 	if ( isset( $dates[ cvfs_norm_lang( $lang ) ] ) ) {
 		$d['blog']['date_format'] = $dates[ cvfs_norm_lang( $lang ) ];
@@ -450,6 +452,30 @@ function cvfs_all_labels() {
 			'guided'      => 'Opastettu matka',
 			'next'        => 'Seuraava lähtö',
 			'swedish'     => 'Opastus ruotsiksi',
+		),
+		'es' => array(
+			'from'        => 'desde',
+			'hike'        => 'Senderismo',
+			'bike'        => 'Cicloturismo',
+			'guided_hike' => 'Senderismo guiado',
+			'guided_bike' => 'Cicloturismo guiado',
+			'level'       => 'Nivel',
+			'days'        => 'días',
+			'guided'      => 'Viaje guiado',
+			'next'        => 'Próxima salida',
+			'swedish'     => 'Guiado en sueco',
+		),
+		'ca' => array(
+			'from'        => 'des de',
+			'hike'        => 'Senderisme',
+			'bike'        => 'Cicloturisme',
+			'guided_hike' => 'Senderisme guiat',
+			'guided_bike' => 'Cicloturisme guiat',
+			'level'       => 'Nivell',
+			'days'        => 'dies',
+			'guided'      => 'Viatge guiat',
+			'next'        => 'Propera sortida',
+			'swedish'     => 'Guiat en suec',
 		),
 		'is' => array(
 			'from'        => 'frá',

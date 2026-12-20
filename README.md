@@ -81,6 +81,7 @@ Shortcode-attribut: `lang="sv"` visar ett visst språks inställningar (för tes
 
 ## Versioner
 
+- **0.13.0** – Förberett för tyska, spanska och katalanska: inbyggda ord i metaraderna ("Senderismo · 8 días · Nivel 2", "Senderisme · 8 dies" …), "Guiado en sueco"/"Guiat en suec" på rutan Guidade resor, datumformat (20 de diciembre de 2026) och faktarutan läses på spanska och katalanska (Duración/Durada, Precio/Preu, desde/des de). Guidade resor visas som referens, som på finska.
 - **0.12.0** – Kartan ligger nu mellan nyheterna och blogginläggen, i en egen del "7. Karta" i inställningarna (med "Följ svenska"). Efter nyheterna blir den en del av samma ljusgrå yta. Blogginläggen är del 8 och bandet "Följ oss" del 9. Kartans av/på-val följer med från tidigare versioner.
 - **0.11.2** – Rutan "Guidade resor" på språk där guidade resor visas som referens (engelska, danska, finska, isländska) länkar nu till översikten på språket, som de andra rutorna – den svenska bara om sidan inte är översatt i WPML. Märket "Guided in Swedish" med flaggan är kvar.
 - **0.11.1** – Sökrutan på andra språk: är platshållaren eller knapptexten tom eller samma som på svenska (inte översatt) används AI-söks egna texter på språket i stället för de svenska ("E.g. We are 6 people …", "Find trips").
