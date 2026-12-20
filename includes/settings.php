@@ -64,6 +64,12 @@ function cvfs_defaults( $lang = 'sv' ) {
 			'button'      => 'Hitta resor',
 		),
 
+		// Raden under herobilden som förklarar namnet. Tom text = den inbyggda (cvfs_slogan_builtin).
+		'slogan'      => array(
+			'show' => 1,
+			'text' => '',
+		),
+
 		'paths'       => array(
 			'guided' => array(
 				'title'     => 'Guidade resor',
@@ -659,6 +665,11 @@ function cvfs_sanitize( $in, $lang ) {
 		'button'      => cvfs_clean_text( $h['button'] ?? '' ),
 	);
 
+	$out['slogan'] = array(
+		'show' => empty( $in['slogan']['show'] ) ? 0 : 1,
+		'text' => cvfs_clean_text( $in['slogan']['text'] ?? '' ),
+	);
+
 	$out['paths'] = array();
 	foreach ( array_keys( $d['paths'] ) as $k ) {
 		$p                  = $in['paths'][ $k ] ?? array();
@@ -751,4 +762,40 @@ function cvfs_sanitize( $in, $lang ) {
 	}
 
 	return $out;
+}
+
+/**
+ * Raden under herobilden som förklarar namnet Cykla & Vandra. Fasta texter – de översätts
+ * aldrig automatiskt. Språk som inte finns här (norska, danska, isländska, nya språk) får
+ * ingen rad om inte en egen text skrivs in på fliken.
+ */
+function cvfs_slogan_texts() {
+	return array(
+		'sv' => 'Hitta resa för att Cykla & Vandra',
+		'en' => 'Cykla & Vandra – Swedish for cycle & hike',
+		'fi' => 'Cykla & Vandra – ruotsia: pyöräile & vaella',
+		'es' => 'Cykla & Vandra – en sueco, pedalear y hacer senderismo',
+		'ca' => 'Cykla & Vandra – en suec, pedalar i fer senderisme',
+		'de' => 'Cykla & Vandra – Schwedisch für Radfahren & Wandern',
+	);
+}
+
+/** Den inbyggda texten för ett språk (WPML-kod, t.ex. no → nb). Tom = ingen rad. */
+function cvfs_slogan_builtin( $lang ) {
+	return (string) ( cvfs_slogan_texts()[ cvfs_norm_lang( $lang ) ] ?? '' );
+}
+
+/** Raden som HTML (escapad, "Cykla & Vandra" i fetstil), eller tom sträng. */
+function cvfs_slogan_html( $s, $lang ) {
+	if ( empty( $s['slogan']['show'] ) ) {
+		return '';
+	}
+	$text = trim( (string) ( $s['slogan']['text'] ?? '' ) );
+	if ( '' === $text ) {
+		$text = cvfs_slogan_builtin( $lang );
+	}
+	if ( '' === $text ) {
+		return '';
+	}
+	return str_replace( 'Cykla &amp; Vandra', '<strong>Cykla &amp; Vandra</strong>', esc_html( $text ) );
 }

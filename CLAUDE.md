@@ -150,7 +150,7 @@ Som AI-sök: pusha till `main` → GitHub Release med tagg `vX.Y.Z` → workflow
 `cyklavandra-forstasida.zip` → Pär installerar via Tillägg → Ladda upp → "Ersätt nuvarande".
 Påminn om att ladda ner pluginens zip, inte "Source code (zip)".
 
-## Läge (0.13.0)
+## Läge (0.14.0)
 
 Första uppgiften är gjord. Arkitektur:
 
@@ -252,6 +252,8 @@ Nya förstasidan är i drift sedan 26 nov 2026: shortcoden ligger på de befintl
 0.12.0 (Pärs önskan): kartan flyttad upp mellan nyheterna och bloggen, egen del "7. Karta" i admin (blogg 8, band "Följ oss" 9). Inställningen heter `map.show` (förut `band.show_map`) med egen follow-sektion `map` (i `cvfs_follow_sections`). `cvfs_get` flyttar sparat `band.show_map` → `map.show` och `follow.band` → `follow.map` om de nya saknas. CSS: `.cvfs-band:not(.cvfs-mapband)+.cvfs-band.cvfs-mapband{margin-top:0;padding-top:0}` – direkt efter nyheternas gråa band blir kartan samma gråa yta (annars egen grå band med 56 px padding som förut).
 
 0.13.0: Pär lägger till **de, es, ca** i WPML. Guidade resor som finska (reference – standard för allt utom sv/nb, inget extra behövdes). `cvfs_all_labels()` har nu es och ca (de fanns), `date_format` es/ca `j \d\e F \d\e Y`, faktarutan: duración/durada/reisedauer, precio/preu, desde/des de/a partir de, días/dies. `cvfs_tr_lang_desc` har ca och is. AI-sök har egna texter för de/es/ca (i18n.php där), så sökrutan blir rätt utan översättning.
+
+0.14.0 (Pärs specifikation): slogan under herobilden som förklarar namnet. Fasta texter i `cvfs_slogan_texts()` (settings.php) för sv, en, fi, es, ca, de – **får inte ändras eller översättas om**. no/nb, da, is och nya språk har ingen rad. Inställning `slogan` = {show: 1, text: ''} per språk (följer inte svenskan, tas inte med i översättningen). Tom text = `cvfs_slogan_builtin($lang)` (via `cvfs_norm_lang`, så `no` → nb → ingen rad). `cvfs_slogan_html()` escapar och sätter `<strong>` runt "Cykla &amp; Vandra". Mallen: `div.cvfs-slogan` direkt efter heron (och bildskriptet), före rutorna – utanför heron, ingen `cvai-dolj`, syns alltid. CSS sist i filen: 14 px under bilden (margin-top −6 mot heronas 20), 16 px (mobil 14), #5B6B62, fetstil #1C2620; rutorna under får padding-top 40 (rail-d: margin 24 + padding 16), så avståndet bild→rutor blir 78 px (förut 84). Testat genom att lägga in raden i live-sidan (1440 och 390 px). Inte släppt förrän Pär säger "släpp".
 
 Nästa steg: Pär kör "Spara och översätt" för en/da/fi/is/de/es/ca, kontrollerar flikarna och gör startsidan per språk (WPML-översättning av "Hem" med `[cv_forstasida]`).
 

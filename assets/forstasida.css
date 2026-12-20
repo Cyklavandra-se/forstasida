@@ -248,3 +248,18 @@
 .cvfs .cvfs-se{display:inline-flex;align-items:center;gap:7px;align-self:flex-start;background:#fff;color:#1F4D3A;font-size:13px;font-weight:600;line-height:1.2;border-radius:999px;padding:5px 11px 5px 8px;box-shadow:0 1px 2px rgba(0,0,0,.08)}
 .cvfs .cvfs-se svg{display:block;border-radius:2px;flex:none}
 
+/*
+ * Slogan under herobilden (0.14.0): förklarar namnet, diskret och centrerad. 14 px under bilden
+ * (heronas 20 px marginal minus 6). Rutorna under får mindre luft ovanför så att avståndet
+ * till dem blir ungefär som utan raden.
+ */
+.cvfs .cvfs-slogan{margin:-6px auto 0;padding:0 24px;max-width:1200px;box-sizing:border-box;text-align:center;font-size:16px;line-height:1.5;color:#5B6B62}
+.cvfs .cvfs-slogan strong{font-weight:700;color:#1C2620}
+.cvfs .cvfs-slogan+.cvfs-wrap>.cvfs-paths{padding-top:40px}
+@media(min-width:701px){
+	.cvfs .cvfs-slogan+.cvfs-wrap>.cvfs-paths.cvfs-rail-d{margin-top:24px;padding-top:16px}
+}
+@media(max-width:700px){
+	.cvfs .cvfs-slogan{font-size:14px;padding:0 16px}
+	.cvfs .cvfs-slogan+.cvfs-wrap>.cvfs-paths.cvfs-rail-m{padding-top:40px}
+}

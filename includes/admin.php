@@ -127,7 +127,7 @@ function cvfs_f_text( $name, $value, $label, $args = array() ) {
 	<tr<?php echo ! empty( $args['struct'] ) ? ' class="cvfs-struct"' : ''; ?>>
 		<th scope="row"><label><?php echo esc_html( $label ); ?></label></th>
 		<td>
-			<input type="<?php echo esc_attr( $type ); ?>" class="<?php echo esc_attr( trim( $wide ) ); ?>" name="<?php echo esc_attr( $name ); ?>" value="<?php echo esc_attr( $value ); ?>" />
+			<input type="<?php echo esc_attr( $type ); ?>" class="<?php echo esc_attr( trim( $wide ) ); ?>" name="<?php echo esc_attr( $name ); ?>" value="<?php echo esc_attr( $value ); ?>"<?php echo isset( $args['placeholder'] ) ? ' placeholder="' . esc_attr( $args['placeholder'] ) . '"' : ''; ?> />
 			<?php if ( ! empty( $args['desc'] ) ) : ?>
 				<p class="description"><?php echo esc_html( $args['desc'] ); ?></p>
 			<?php endif; ?>
@@ -472,6 +472,18 @@ function cvfs_admin_page() {
 				<?php
 				cvfs_f_text( 'cvfs[hero][placeholder]', $s['hero']['placeholder'], 'AI-sök: platshållare', array( 'wide' => true ) );
 				cvfs_f_text( 'cvfs[hero][button]', $s['hero']['button'], 'AI-sök: knapptext', array( 'desc' => 'Exempelfrågorna ställs in i pluginen AI-sök. Lämnas platshållaren eller knapptexten tom (eller samma som på svenska) används AI-söks egen text på språket.' ) );
+				$cvfs_sl = cvfs_slogan_builtin( $lang );
+				cvfs_f_check( 'cvfs[slogan][show]', $s['slogan']['show'], 'Slogan under bilden', '' !== $cvfs_sl ? 'Visa raden som förklarar namnet Cykla & Vandra under bilden (syns även när kunden söker)' : 'Visa raden som förklarar namnet Cykla & Vandra under bilden – det finns ingen inbyggd text på det här språket, så raden visas bara om du skriver en egen text nedan' );
+				cvfs_f_text(
+					'cvfs[slogan][text]',
+					$s['slogan']['text'],
+					'Slogan: egen text',
+					array(
+						'wide'        => true,
+						'placeholder' => '' !== $cvfs_sl ? $cvfs_sl : 'Ingen rad på det här språket',
+						'desc'        => 'Tomt = den inbyggda texten (visas i rutan). "Cykla & Vandra" blir fetstil. Översätts aldrig automatiskt.',
+					)
+				);
 				?>
 			</table>
 			<?php cvfs_sec_close(); ?>

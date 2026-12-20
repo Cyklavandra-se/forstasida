@@ -64,6 +64,7 @@ function cvfs_view_data( $lang ) {
 		'guided'  => 'hidden' !== $gmode,
 		'guided_mode' => $gmode,
 		'search'  => cvfs_search_box( $s, $lang ),
+		'slogan'  => cvfs_slogan_html( $s, $lang ),
 		'cards'   => array(
 			'guided'  => 'full' === $gmode ? ( 'events' === $s['guided']['mode'] ? cvfs_event_cards( $s, $lang ) : cvfs_cards( $s['guided']['trips'], $s, $lang, '', ! empty( $s['guided']['auto_price'] ) ) ) : array(),
 			'popular' => cvfs_cards( $s['popular']['trips'], $s, $lang, '', ! empty( $s['popular']['auto_price'] ) ),
