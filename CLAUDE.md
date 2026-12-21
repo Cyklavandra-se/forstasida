@@ -150,7 +150,7 @@ Som AI-sök: pusha till `main` → GitHub Release med tagg `vX.Y.Z` → workflow
 `cyklavandra-forstasida.zip` → Pär installerar via Tillägg → Ladda upp → "Ersätt nuvarande".
 Påminn om att ladda ner pluginens zip, inte "Source code (zip)".
 
-## Läge (0.16.0)
+## Läge (0.16.1)
 
 Första uppgiften är gjord. Arkitektur:
 
@@ -266,6 +266,8 @@ Nya förstasidan är i drift sedan 26 nov 2026: shortcoden ligger på de befintl
 0.15.2 (Pärs iPad-skärmbild: på undersidor hamnade bubblan på innehållet, långt under logotypen): `place()` har två lägen. **Bredvid** (`cvnb-sd`, z-index 10012 över headern, pil åt vänster): inte mobil, `.fusion-main-menu` ligger under logotypen (iPad ≤ ~1080 px, Avada bryter menyn till egen rad, header 168 px) och det finns plats till höger om logotypen. **Under**: herosidor 16 px under `.cvfs-hero`, andra sidor 12 px under headern; på dator flyttas den till höger om texten i `.fusion-page-title-bar h1/h2` om den annars skulle täcka rubriken. Mobil max `min(300px, 100vw − 24px)`. Menyn: Pär bytte "Information" → "Info" i den engelska menyn (WordPress, inte pluginen); då ryms menyn på en rad vid 1024–1180 px. Stående iPad (810–834 px) får två rader oavsett teckenstorlek (logotypen tar platsen) – Pär valde att låta det vara (ingen ändrad Avada-brytpunkt).
 
 0.16.0: resesidorna börjar använda kortkoden `[pris belopp="11900" valuta="SEK"]` från pluginen **Valutaomvandlaren** (repo `Cyklavandra-se/cv-valuta`, läs dess CLAUDE.md) i faktarutans pris. `cvfs_price_text($price, $lang)` i trips.php ersätter kortkoden med text via cv-valutas `cv_valuta_build()` (samma valuta-/språkkarta, kurser och talformat som `[pris]`): "pris (≈ omräkning)" när besökarens valuta skiljer sig, annars bara priset. Saknas cv-valuta: "11 900 SEK". Används i `cvfs_card_price` (alla kort), guidade kort (events.php) och adminens förhandsvisningar. Obs: cv-valuta tömmer inte WP Fastest Cache när kurserna uppdateras, så omräkningen på den cachade förstasidan uppdateras först när cachen töms.
+
+0.16.1 (Pär valde alternativ A): på sidor utan hero placeras bubblan på dator 12 px under logotypens bild (vänsterkant = logotypens), över början av sidrubriken. Regeln från 0.15.2 som flyttade den till höger om rubriken är borttagen – med långa rubriker hamnade den mitt på sidan. Mobil utan hero: 12 px under headern som förut. Bredvid-läget (iPad) och herosidor oförändrade.
 
 Nästa steg: Pär kör "Spara och översätt" för en/da/fi/is/de/es/ca, kontrollerar flikarna och gör startsidan per språk (WPML-översättning av "Hem" med `[cv_forstasida]`).
 
