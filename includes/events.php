@@ -208,6 +208,8 @@ function cvfs_event_cards( $s, $lang ) {
 			$price = cvfs_trip_details( $id )['price'];
 		}
 
+		$price = cvfs_price_text( $price, $lang );
+
 		$cards[] = array(
 			'url'   => $url,
 			'title' => $title,

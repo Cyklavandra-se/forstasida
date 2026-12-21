@@ -348,7 +348,7 @@ function cvfs_trip_info( $id, $lang, $labels ) {
 		'url'   => get_permalink( $p ),
 		'image' => cvfs_trip_image( $tid )[0],
 		'meta'  => cvfs_auto_meta( $tid, $labels ),
-		'price' => cvfs_trip_details( $tid )['price'],
+		'price' => cvfs_price_text( cvfs_trip_details( $tid )['price'], $lang ),
 	);
 }
 

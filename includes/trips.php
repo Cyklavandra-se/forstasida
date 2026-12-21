@@ -212,18 +212,19 @@ function cvfs_cards( $trips, $s, $lang, $extra = '', $auto_price = true ) {
 			// Prototypen har kortets titel som alt-text.
 			'alt'   => html_entity_decode( wp_strip_all_tags( $title ), ENT_QUOTES, 'UTF-8' ),
 			'meta'  => '' !== ( $t['meta'] ?? '' ) ? $t['meta'] : cvfs_auto_meta( $id, $s['labels'], $extra ),
-			'price' => cvfs_card_price( $t, $id, $s['labels'], $auto_price ),
+			'price' => cvfs_card_price( $t, $id, $s['labels'], $auto_price, $lang ),
 		);
 	}
 	return $cards;
 }
 
 /** Pristext för ett kort: eget pris, annars faktarutans (om $auto), med "från" först. */
-function cvfs_card_price( $t, $post_id, $labels, $auto = true ) {
+function cvfs_card_price( $t, $post_id, $labels, $auto = true, $lang = '' ) {
 	$price = trim( (string) ( $t['price'] ?? '' ) );
 	if ( '' === $price && $auto ) {
 		$price = cvfs_trip_details( $post_id )['price'];
 	}
+	$price = cvfs_price_text( $price, $lang );
 	return '' === $price ? '' : trim( ( $labels['from'] ?? '' ) . ' ' . $price );
 }
 
@@ -316,11 +317,56 @@ function cvfs_search_trips( $term, $lang, $limit = 20 ) {
 					'title' => html_entity_decode( get_the_title( $p ), ENT_QUOTES, 'UTF-8' ),
 					'url'   => get_permalink( $p ),
 					'meta'  => cvfs_auto_meta( $p->ID, $labels ),
-					'price' => cvfs_trip_details( $p->ID )['price'],
+					'price' => cvfs_price_text( cvfs_trip_details( $p->ID )['price'], $lang ),
 					'image' => cvfs_trip_image( $p->ID )[0],
 				);
 			}
 			return $out;
 		}
 	);
+}
+
+/**
+ * Kortkoden [pris belopp="11900" valuta="SEK"] från pluginen Valutaomvandlaren (cv-valuta) i ett
+ * pris (faktarutan eller ett ifyllt fält) blir text: resans pris i resans valuta och, när
+ * besökarens valuta är en annan, en ungefärlig omräkning inom parentes – samma uppgifter som
+ * [pris] visar på resesidan, t.ex. "11.900 SEK (≈ 1.090 €)". Utan Valutaomvandlaren visas bara
+ * beloppet och valutan. Övrig text lämnas orörd.
+ */
+function cvfs_price_text( $price, $lang = '' ) {
+	$price = (string) $price;
+	if ( false === strpos( $price, '[pris' ) ) {
+		return $price;
+	}
+	$lang = '' !== (string) $lang ? (string) $lang : cvfs_current_lang();
+	$out  = preg_replace_callback(
+		'/\[pris(\s[^\]]*)?\]/u',
+		function ( $m ) use ( $lang ) {
+			$a      = shortcode_parse_atts( trim( (string) ( $m[1] ?? '' ) ) );
+			$a      = is_array( $a ) ? $a : array();
+			$belopp = (string) ( $a['belopp'] ?? '' );
+			$valuta = strtoupper( trim( (string) ( $a['valuta'] ?? '' ) ) );
+			if ( function_exists( 'cv_valuta_build' ) && function_exists( 'cv_valuta_options' ) && function_exists( 'cv_valuta_get_rates' ) ) {
+				$amount = cv_valuta_parse_amount( $belopp );
+				if ( null === $amount ) {
+					return '';
+				}
+				$cur = function_exists( 'cv_valuta_attr_currency' ) ? cv_valuta_attr_currency( $valuta ) : ( '' === $valuta ? 'SEK' : $valuta );
+				if ( ! $cur ) {
+					return cv_valuta_format( $amount, $valuta, $lang );
+				}
+				$o = cv_valuta_options();
+				$p = cv_valuta_build( $amount, $cur, $lang, $o['sprak'], cv_valuta_get_rates(), $o['avrundning'] );
+				return $p['conversion'] ? $p['price'] . ' (' . $p['conversion'] . ')' : $p['price'];
+			}
+			// Valutaomvandlaren saknas: beloppet med mellanslag som tusentalsavgränsare och valutan.
+			$num = (int) preg_replace( '/\D/', '', $belopp );
+			if ( ! $num ) {
+				return '';
+			}
+			return number_format( $num, 0, ',', "\u{00A0}" ) . "\u{00A0}" . ( '' === $valuta ? 'SEK' : $valuta );
+		},
+		$price
+	);
+	return trim( preg_replace( '/\s+/u', ' ', (string) $out ) );
 }
